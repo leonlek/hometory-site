@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hometory — บ้านคุณ มีคนคอยเตือน</title>
+<meta name="theme-color" content="#F5F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121714" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hometory — บ้านคุณ มีคนคอยเตือน">
+<meta property="og:description" content="เก็บใบเสร็จ ประกัน ภาษีรถ พ.ร.บ. และยอดผ่อน 0% ไว้ที่เดียว แล้วเตือนก่อนเสียเงินจริง">
+<meta property="og:image" content="https://leonlek.github.io/hometory-site/shots/01_Dashboard.jpg">
+<meta property="og:locale" content="th_TH">
+<link rel="alternate" hreflang="th" href="https://leonlek.github.io/hometory-site/">
+<link rel="alternate" hreflang="en" href="https://leonlek.github.io/hometory-site/en/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D5A3D'/%3E%3Cpath d='M7 15.5L16 8l9 7.5V24a1 1 0 0 1-1 1h-5.5v-6h-5v6H8a1 1 0 0 1-1-1z' fill='white'/%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+
+<meta name="description" content="Hometory — ผู้ช่วยดูแลบ้าน เก็บใบเสร็จ ประกัน ภาษีรถ ผ่อน 0% ไว้ที่เดียว แล้วเตือนก่อนเสียเงินจริง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+/* Layout: split hero with the real app in a phone, then a year-of-the-house calendar as the signature, alternating feature bands, pricing, FAQ. */
+:root{
+  --bg:#F5F1EA; --surface:#FFFFFF; --sunk:#ECE6DB; --line:#DDD5C7;
+  --fg:#1F1B16; --muted:#6B6259; --accent:#2D5A3D; --accent-ink:#FFFFFF;
+  --accent-soft:#DCE6DD; --warm:#C97B5D; --warm-soft:#F3E1D8; --sun:#E9B949; --sun-soft:#FBF0D2;
+  --band:#22432E; --band-fg:#EEF2EC; --band-muted:#B6C6B9;
+  --display:"Anuphan","IBM Plex Sans Thai",system-ui,sans-serif;
+  --body:"IBM Plex Sans Thai","Anuphan",system-ui,sans-serif;
+  --r-lg:22px; --r-md:14px; --wrap:1120px;
+  --shadow:0 1px 2px rgba(31,27,22,.06),0 12px 32px -12px rgba(31,27,22,.18);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121714; --surface:#1B221D; --sunk:#171E19; --line:#2C362F;
+  --fg:#ECE8E0; --muted:#A39B90; --accent:#86B896; --accent-ink:#0F1A13;
+  --accent-soft:#223429; --warm:#E39C7F; --warm-soft:#3A2820; --sun:#EAC25F; --sun-soft:#352C15;
+  --band:#0C120E; --band-fg:#ECE8E0; --band-muted:#9FB0A3;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121714; --surface:#1B221D; --sunk:#171E19; --line:#2C362F;
+  --fg:#ECE8E0; --muted:#A39B90; --accent:#86B896; --accent-ink:#0F1A13;
+  --accent-soft:#223429; --warm:#E39C7F; --warm-soft:#3A2820; --sun:#EAC25F; --sun-soft:#352C15;
+  --band:#0C120E; --band-fg:#ECE8E0; --band-muted:#9FB0A3;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.lead{color:var(--muted);font-size:18px;max-width:34em}
+section{padding-block:clamp(48px,7vw,88px)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;text-decoration:none}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center}
+.mark svg{width:18px;height:18px}
+.nav-links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--muted)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-weight:600;font-size:16px;text-decoration:none;border-radius:999px;padding:12px 22px;border:0;cursor:pointer;transition:transform .15s ease,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}
+.btn-sm{padding:9px 16px;font-size:14px}
+@media (max-width:760px){.nav-links{display:none}.nav .btn-sm{margin-left:auto}}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,80px) clamp(56px,7vw,96px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,72px);font-weight:700;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.16em;background:var(--sun);opacity:.55;border-radius:4px;z-index:-1}
+.hero .lead{margin-top:22px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:6px 12px 6px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:34px}
+.store{display:inline-flex;align-items:center;gap:12px;background:var(--fg);color:var(--bg);border-radius:14px;padding:10px 20px 10px 16px;text-decoration:none}
+.store svg{width:26px;height:26px;fill:currentColor}
+.store small{display:block;font-size:11px;opacity:.75;line-height:1.1}
+.store b{display:block;font-family:var(--display);font-size:19px;line-height:1.2}
+.assure{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:14px;color:var(--muted)}
+.assure span{display:inline-flex;align-items:center;gap:6px}
+.assure svg{width:16px;height:16px;stroke:var(--accent)}
+
+.stage{position:relative;justify-self:center;width:min(340px,82vw)}
+.phone{position:relative;border-radius:52px;padding:11px;background:#1d1d1f;box-shadow:0 2px 0 1px #3a3a3c inset,0 40px 80px -30px rgba(31,27,22,.45),0 18px 40px -20px rgba(31,27,22,.3)}
+.phone img{display:block;width:100%;height:auto;border-radius:42px;aspect-ratio:506/1100;object-fit:cover;background:var(--sunk)}
+.glow{position:absolute;inset:8% -18% -6% -18%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 26%,transparent),transparent 72%)}
+.banner{position:absolute;left:-14%;top:20%;width:86%;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:20px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:13.5px;line-height:1.45;animation:drop .9s cubic-bezier(.2,.8,.2,1) .35s both}
+.banner.two{left:auto;right:-16%;top:auto;bottom:16%;width:74%;animation-delay:.75s}
+.banner .ico{flex:none;width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.banner .ico svg{width:16px;height:16px}
+.banner .meta{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.banner b{font-weight:600}
+@keyframes drop{from{transform:translateY(-14px) scale(.97)}to{transform:none}}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:56px}
+  .banner{left:-6%;width:88%}
+  .banner.two{right:-6%;width:78%}
+}
+
+/* pains */
+.pains{background:var(--surface);border-block:1px solid var(--line)}
+.pains .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.pain{padding:28px 24px;border-left:1px solid var(--line);min-width:0}
+.pain:first-child{border-left:0}
+.pain q{display:block;font-family:var(--display);font-size:19px;font-weight:600;quotes:"“" "”";line-height:1.4}
+.pain p{margin-top:10px;font-size:15px;color:var(--muted)}
+.pain p b{color:var(--accent);font-weight:600}
+.pains .intro{padding-top:40px;padding-bottom:4px;color:var(--muted);font-size:15px}
+@media (max-width:900px){.pains .grid{grid-template-columns:1fr 1fr}.pain:nth-child(3){border-left:0}.pain:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:520px){.pains .grid{grid-template-columns:1fr}.pain{border-left:0;border-top:1px solid var(--line);padding-inline:4px}.pain:first-child{border-top:0}}
+
+/* section heads */
+.head{display:grid;gap:14px;max-width:44em;margin-bottom:44px}
+.head h2{font-size:clamp(30px,4.2vw,46px);font-weight:700}
+
+/* year calendar */
+.year{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.mo{background:var(--surface);padding:14px 12px 16px;min-height:150px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mo h3{font-size:14px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between}
+.mo h3 span{font-family:var(--body);font-weight:400;font-size:12px}
+.ev{font-size:13px;line-height:1.35;padding:6px 8px;border-radius:8px;background:var(--accent-soft);color:var(--fg);border-left:3px solid var(--accent)}
+.ev small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.ev.tax{background:var(--warm-soft);border-left-color:var(--warm)}
+.ev.pay{background:var(--sunk);border-left-color:var(--muted)}
+.ev.sun{background:var(--sun-soft);border-left-color:var(--sun)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--accent)}
+.legend i.tax{background:var(--warm)}.legend i.pay{background:var(--muted)}.legend i.sun{background:var(--sun)}
+@media (max-width:900px){.year{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.year{grid-template-columns:repeat(3,1fr)}.mo{min-height:0;padding:10px 8px;gap:6px}.ev{font-size:12px;padding:5px 6px}.ev small{display:none}}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+.fact{border-top:2px solid var(--fg);padding-top:16px;min-width:0}
+.fact b{display:block;font-family:var(--display);font-size:22px;font-weight:700}
+.fact p{margin-top:6px;color:var(--muted);font-size:15.5px}
+@media (max-width:760px){.facts{grid-template-columns:1fr;gap:22px}}
+
+/* feature rows */
+.feat .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.feat.flip .copy{order:2}
+.copy{display:grid;gap:18px;min-width:0}
+.copy h2{font-size:clamp(28px,3.8vw,42px);font-weight:700}
+.ticks{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px}
+.ticks svg{width:20px;height:20px;margin-top:4px;stroke:var(--accent)}
+.shot{justify-self:center;width:min(300px,78vw);position:relative}
+.shot .phone{border-radius:46px;padding:10px}
+.shot .phone img{border-radius:37px}
+@media (max-width:860px){.feat .wrap{grid-template-columns:1fr;gap:44px}.feat.flip .copy{order:0}}
+
+.solar{background:linear-gradient(180deg,var(--sun-soft),var(--bg) 85%)}
+.roi{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.roi div{padding:14px 16px;border-left:1px solid var(--line);min-width:0}
+.roi div:first-child{border-left:0}
+.roi b{display:block;font-family:var(--display);font-size:24px;color:var(--accent)}
+.roi span{font-size:13px;color:var(--muted)}
+@media (max-width:420px){.roi b{font-size:20px}.roi div{padding:12px}}
+
+/* vehicle card (drawn, not a screenshot) */
+.vcard{justify-self:center;width:min(400px,100%);background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:24px;display:grid;gap:18px;border:1px solid var(--line)}
+.vcard .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.vcard .label{font-size:14px;color:var(--muted)}
+.vcard .big{font-family:var(--display);font-size:46px;font-weight:700;color:var(--accent);line-height:1}
+.vcard .big small{font-size:18px;color:var(--muted);font-weight:500;margin-left:4px}
+.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:92px}
+.bars i{display:block;border-radius:6px 6px 3px 3px;background:var(--accent-soft)}
+.bars i:last-child{background:var(--accent)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;font-size:11.5px;color:var(--muted);text-align:center;margin-top:-10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.split div{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.split b{display:block;font-family:var(--display);font-size:18px;color:var(--fg)}
+.vcard .btn{width:100%}
+
+/* more grid */
+.more{background:var(--surface);border-block:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 36px}
+.tile{display:grid;grid-template-columns:44px 1fr;gap:14px;min-width:0}
+.tile .ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center}
+.tile .ic svg{width:22px;height:22px;stroke:var(--accent)}
+.tile h3{font-size:18px;font-weight:600}
+.tile p{margin-top:4px;color:var(--muted);font-size:15px}
+@media (max-width:900px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr;gap:28px}}
+
+/* privacy band */
+.private{background:var(--band);color:var(--band-fg)}
+.private .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.private h2{font-size:clamp(30px,4.2vw,46px);font-weight:700}
+.private .lead{color:var(--band-muted);margin-top:18px}
+.private .eyebrow{color:var(--sun)}
+.plist{display:grid;gap:0;border-top:1px solid color-mix(in srgb,var(--band-fg) 18%,transparent)}
+.plist div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--band-fg) 18%,transparent);font-size:16px}
+.plist span{color:var(--band-muted)}
+.plist b{font-weight:600;text-align:right}
+@media (max-width:860px){.private .wrap{grid-template-columns:1fr;gap:36px}}
+
+/* pricing */
+.toggle{display:inline-flex;padding:4px;border-radius:999px;background:var(--sunk);border:1px solid var(--line);margin-bottom:32px}
+.toggle button{font:600 15px var(--display);border:0;background:none;color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(31,27,22,.15)}
+.toggle .save{font-size:12px;color:var(--warm);margin-left:4px}
+.plans{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:20px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 26px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.plan.hot{border:2px solid var(--accent);box-shadow:var(--shadow);position:relative}
+.plan .tag{position:absolute;top:-13px;left:26px;background:var(--accent);color:var(--accent-ink);font:600 12.5px var(--display);padding:4px 12px;border-radius:999px}
+.plan h3{font-size:20px;font-weight:700}
+.plan .sub{font-size:14.5px;color:var(--muted);margin-top:4px}
+.price{font-family:var(--display);font-weight:700;font-size:44px;line-height:1}
+.price small{font-size:16px;color:var(--muted);font-weight:500;margin-left:4px}
+.price-note{font-size:13.5px;color:var(--muted);margin-top:6px;min-height:1.4em}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15.5px}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.plan li svg{width:18px;height:18px;margin-top:4px;stroke:var(--accent)}
+.plan .btn{margin-top:auto}
+.btn-ghost{background:var(--sunk);color:var(--fg)}
+.btn-ghost:hover{background:var(--line)}
+.fine{margin-top:22px;font-size:13.5px;color:var(--muted);max-width:52em}
+@media (max-width:900px){.plans{grid-template-columns:1fr;max-width:460px}}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-family:var(--display);font-weight:600;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 22px;color:var(--muted);font-size:16px;max-width:40em}
+
+/* closing */
+.closing{text-align:center}
+.closing .card{background:var(--accent);color:var(--accent-ink);border-radius:32px;padding:clamp(40px,7vw,72px) clamp(20px,5vw,56px);display:grid;gap:18px;justify-items:center}
+.closing h2{font-size:clamp(30px,4.6vw,50px);font-weight:700}
+.closing p{opacity:.85;max-width:30em}
+.closing .store{background:var(--accent-ink);color:var(--accent);margin-top:10px}
+footer{padding-block:36px 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer .brand{font-size:16px;color:var(--fg)}
+footer .brand .mark{width:26px;height:26px;border-radius:7px}
+footer .brand .mark svg{width:14px;height:14px}
+footer nav{display:flex;gap:20px;margin-left:auto}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .hero{padding-block:28px 48px}
+  .hero h1{font-size:clamp(36px,10.5vw,44px)}
+  .lead{font-size:16.5px}
+  .stage{width:min(260px,70vw)}
+  .banner{font-size:12.5px;padding:10px 12px;left:-12%;width:96%}
+  .banner.two{right:-12%;width:88%}
+  .shot{width:min(240px,64vw)}
+  .feat .wrap{gap:32px}
+  .head{margin-bottom:28px}
+  .cta-row .btn-ghost{display:none}
+  .price{font-size:38px}
+  .plan{padding:24px 20px}
+  .faq summary{font-size:16.5px}
+  footer nav{margin-left:0}
+}
+.lang{font:600 14px var(--display);text-decoration:none;color:var(--muted);padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
+.lang:hover{color:var(--fg);border-color:var(--muted)}
+@media (max-width:760px){.lang{margin-left:auto}.nav .btn-sm{margin-left:0}}
+html,body{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 11.2L12 4.5l8 6.7V19a1 1 0 0 1-1 1h-4.6v-5.4H9.6V20H5a1 1 0 0 1-1-1z" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></span>Hometory</a>
+    <nav class="nav-links" aria-label="เมนูหลัก">
+      <a href="#watch">การเตือน</a>
+      <a href="#solar">โซลาร์</a>
+      <a href="#car">ค่ารถ</a>
+      <a href="#pricing">ราคา</a>
+      <a href="#faq">คำถาม</a>
+    </nav>
+    <a class="lang" href="en/" hreflang="en" lang="en" aria-label="Read in English">EN</a>
+    <a class="btn btn-primary btn-sm" href="#get">เริ่มใช้ฟรี</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="chip-row"><span class="pill"><span class="dot"></span>สำหรับบ้านไทย · iPhone</span></div>
+        <h1>บ้านคุณ<br>มี<em>คนคอยเตือน</em></h1>
+        <p class="lead">เก็บใบเสร็จ ประกัน ภาษีรถ พ.ร.บ. และยอดผ่อน 0% ไว้ที่เดียว แล้ว Hometory จะเตือนคุณล่วงหน้า ก่อนประกันหมด ก่อนโดนค่าปรับ และก่อนถึงรอบล้างแอร์</p>
+        <div class="cta-row">
+          <a class="store" href="#get" aria-label="Hometory บน App Store">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+            <span><small>เร็ว ๆ นี้บน</small><b>App Store</b></span>
+          </a>
+          <a class="btn btn-ghost" href="#watch">ดูว่าเตือนอะไรบ้าง</a>
+        </div>
+        <div class="assure">
+          <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>ใช้ฟรี ไม่ต้องสมัครสมาชิก</span>
+          <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>ข้อมูลอยู่ในเครื่องคุณ</span>
+          <span><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>วันที่เป็น พ.ศ.</span>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="glow"></div>
+        <div class="phone"><img src="shots/01_Dashboard.jpg" alt="หน้าหลักของ Hometory: กำลังเฝ้าให้คุณ 14 อย่าง รายการที่ต้องทำเร็ว ๆ นี้ ยอดผ่อนและค่าไฟเดือนนี้" width="506" height="1100"></div>
+        <div class="banner" role="img" aria-label="ตัวอย่างการแจ้งเตือน ภาษีรถ Toyota Yaris ครบกำหนดอีก 30 วัน">
+          <span class="ico"><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></span>
+          <div><div class="meta"><span>HOMETORY</span><span>09:00</span></div><b>ภาษีรถ Toyota Yaris</b><br>ครบกำหนด 13/07/69 · อีก 30 วัน</div>
+        </div>
+        <div class="banner two" role="img" aria-label="ตัวอย่างการแจ้งเตือน ประกันทีวีใกล้หมด">
+          <span class="ico"><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></span>
+          <div><div class="meta"><span>HOMETORY</span><span>09:00</span></div><b>ประกันทีวี LG เหลือ 60 วัน</b><br>เช็คอาการก่อนหมดประกัน</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YEAR OF THE HOUSE -->
+  <section id="watch">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">เฝ้าให้ทั้งปี</span>
+        <h2>หนึ่งปีของบ้านหนึ่งหลัง มีเรื่องต้องจำเยอะกว่าที่คิด</h2>
+        <p class="lead">นี่คือตัวอย่างสิ่งที่ Hometory เฝ้าให้บ้านที่มีแอร์ 2 ตัว รถ 1 คัน โซลาร์ 1 ระบบ และทีวีที่ผ่อนอยู่ คุณแค่เพิ่มของ ระบบตั้งรอบดูแลให้เอง</p>
+      </div>
+
+      <div class="year" aria-label="ตัวอย่างปฏิทินการเตือนตลอดปี 2570">
+        <div class="mo"><h3>ม.ค. <span>2570</span></h3><div class="ev pay">ตัดผ่อนทีวี LG<small>งวด 9/10 · ฿3,990</small></div></div>
+        <div class="mo"><h3>ก.พ.</h3><div class="ev">ล้างแอร์ก่อนหน้าร้อน<small>แอร์ห้องนอน + ห้องนั่งเล่น</small></div><div class="ev pay">ตัดผ่อนทีวี LG<small>งวดสุดท้าย 🎉</small></div></div>
+        <div class="mo"><h3>มี.ค.</h3><div class="ev">เปลี่ยนไส้กรองน้ำ<small>ทุก 6 เดือน</small></div></div>
+        <div class="mo"><h3>เม.ย.</h3><div class="ev">เช็ครถก่อนสงกรานต์<small>น้ำมันเครื่อง ยาง แบต</small></div><div class="ev sun">ล้างแผงโซลาร์<small>ทุก 6 เดือน</small></div></div>
+        <div class="mo"><h3>พ.ค.</h3><div class="ev tax">ประกันทีวี LG หมด<small>เตือนแล้วที่ 90 / 60 / 30 วัน</small></div></div>
+        <div class="mo"><h3>มิ.ย.</h3><div class="ev">เปลี่ยนน้ำมันเครื่อง<small>6 เดือน หรือ 10,000 กม.</small></div></div>
+        <div class="mo"><h3>ก.ค.</h3><div class="ev tax">ภาษีรถ Toyota Yaris<small>13/07/70</small></div><div class="ev tax">พ.ร.บ.<small>18/07/70</small></div></div>
+        <div class="mo"><h3>ส.ค.</h3><div class="ev">ล้างแอร์<small>รอบที่ 2 ของปี</small></div></div>
+        <div class="mo"><h3>ก.ย.</h3><div class="ev">จดของในบ้านให้ครบ<small>เผื่อเคลมประกันน้ำท่วม</small></div></div>
+        <div class="mo"><h3>ต.ค.</h3><div class="ev sun">ล้างแผงโซลาร์<small>รอบที่ 2 ของปี</small></div></div>
+        <div class="mo"><h3>พ.ย.</h3><div class="ev">สลับยาง<small>24 เดือน หรือ 10,000 กม.</small></div></div>
+        <div class="mo"><h3>ธ.ค.</h3><div class="ev tax">ประกันภัยรถ<small>ต่อรอบปีถัดไปให้เอง</small></div></div>
+      </div>
+      <div class="legend">
+        <span><i></i>ดูแลตามรอบ</span><span><i class="tax"></i>ภาษี / ประกัน</span><span><i class="pay"></i>งวดผ่อน</span><span><i class="sun"></i>โซลาร์</span>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><b>เตือน 09:00 ตามเวลาบ้าน</b><p>ไม่เด้งกลางดึก ถ้ามีบ้านพ่อแม่หรือคอนโดอีกหลัง แต่ละบ้านใช้เวลาของตัวเอง</p></div>
+        <div class="fact"><b>รอบไหนถึงก่อนก็เตือนก่อน</b><p>ของสึกหรอของรถนับทั้งเวลาและเลขไมล์ จดเติมน้ำมันเมื่อไร ระบบอัปเดตกำหนดให้ทันที</p></div>
+        <div class="fact"><b>ไม่เปิดแอปก็ยังเตือน</b><p>ตั้งการเตือนทั้งชุดล่วงหน้าไว้ในเครื่อง ภาษีหรือประกันที่เลยกำหนดแล้วยังไม่ได้ต่อ จะเตือนซ้ำอีกไม่กี่ครั้งแล้วหยุด</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLAR -->
+  <section class="feat flip solar" id="solar">
+    <div class="wrap">
+      <div class="copy">
+        <span class="eyebrow">สำหรับบ้านที่ติดโซลาร์</span>
+        <h2>รู้ว่าโซลาร์คืนทุนไปแล้วกี่&nbsp;% และจะคืนครบเดือนไหน</h2>
+        <p class="lead">จดหน่วยผลิตเดือนละครั้ง ใส่ค่าไฟก่อนติด แอปคำนวณเงินที่ประหยัดได้จริง รวมรายได้ขายไฟคืนการไฟฟ้า และเทียบกับยอดผ่อนที่ยังเหลือ</p>
+        <div class="roi" aria-label="ตัวอย่างตัวเลขจากระบบ 5 kW">
+          <div><b class="num">฿2,232</b><span>ประหยัดเดือนนี้</span></div>
+          <div><b class="num">620</b><span>kWh ที่ผลิต</span></div>
+          <div><b class="num">ต.ค. 76</b><span>คาดว่าคืนทุน</span></div>
+        </div>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>กราฟหน่วยผลิตรายเดือน เห็นทันทีเมื่อผลิตได้น้อยลง และเตือนรอบล้างแผงให้</span></li>
+          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>แยกประกันอินเวอร์เตอร์กับประกันแผง เพราะหมดไม่พร้อมกัน</span></li>
+        </ul>
+      </div>
+      <div class="shot"><div class="phone"><img src="shots/02_SolarROI.jpg" alt="หน้า ROI โซลาร์ ระบบ 5kW ลงทุน 220,000 บาท ประหยัดสะสม 16,445 บาท พร้อมกราฟหน่วยผลิตรายเดือน" width="506" height="1100" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  <!-- CAR -->
+  <section class="feat" id="car">
+    <div class="wrap">
+      <div class="copy">
+        <span class="eyebrow">รถน้ำมันและรถไฟฟ้า</span>
+        <h2>รู้ค่ารถจริงเป็นบาทต่อกิโลเมตร</h2>
+        <p class="lead">จดทุกครั้งที่เติมน้ำมันหรือชาร์จไฟ ใช้เวลาไม่ถึง 10 วินาที แอปรวมเป็นค่ารถรายเดือนและต้นทุนต่อกิโลเมตร ถ่ายใบเสร็จปั๊มแล้วตัวเลขกรอกให้เอง</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>ชาร์จที่บ้านไม่มีใบเสร็จ ใส่แค่ kWh ระบบคูณค่าไฟให้</span></li>
+          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>เลขไมล์ที่จด ใช้เลื่อนนัดเปลี่ยนน้ำมันเครื่องและสลับยางอัตโนมัติ</span></li>
+          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>รองรับรถ EV: ความจุแบต สุขภาพแบต และประกันแบตแยกจากตัวรถ</span></li>
+        </ul>
+      </div>
+      <div class="vcard" role="img" aria-label="ตัวอย่างการ์ดค่ารถ: 2.06 บาทต่อกิโลเมตร ค่ารถเดือนนี้ 2,330 บาท">
+        <div class="top"><span class="label">ค่ารถเฉลี่ย · Toyota Yaris</span><span class="label num">มิ.ย. 69</span></div>
+        <div class="big num">฿2.06<small>/ กม.</small></div>
+        <div>
+          <div class="bars" aria-hidden="true"><i style="height:52%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:82%"></i></div>
+          <div class="months" aria-hidden="true"><span>ม.ค.</span><span>ก.พ.</span><span>มี.ค.</span><span>เม.ย.</span><span>พ.ค.</span><span>มิ.ย.</span></div>
+        </div>
+        <div class="split"><div><b class="num">฿2,330</b>ค่าน้ำมันเดือนนี้</div><div><b class="num">17.9</b>กม. / ลิตร</div></div>
+        <span class="btn btn-primary" aria-hidden="true">+ จดเติมน้ำมัน</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section class="more">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">ครบในแอปเดียว</span>
+        <h2>ทุกเรื่องของบ้าน ที่เคยกระจายอยู่ในไลน์ กระดาษ และความจำ</h2>
+      </div>
+      <div class="tiles">
+        <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><div><h3>ผ่อน 0%</h3><p>ยอดผ่อนรวมเดือนนี้ งวดที่เหลือ และเดือนที่ผ่อนหมด</p></div></div>
+        <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L4 17v3h3l5.5-5.5a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span><div><h3>ช่างประจำ</h3><p>เก็บเบอร์ช่างแอร์ อู่ และศูนย์บริการไว้กับเครื่องที่ดูแล กดโทรหรือเปิด LINE ได้ทันที</p></div></div>
+        <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></span><div><h3>สติกเกอร์ QR</h3><p>แปะข้างแอร์หรือหลังทีวี ช่างสแกนแล้วเห็นประวัติซ่อมทันที</p></div></div>
+        <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span><div><h3>ใบเสร็จและใบรับประกัน</h3><p>สแกนเก็บด้วยกล้อง อ่านข้อความในเครื่อง พิมพ์ค้นหาได้ภายหลัง</p></div></div>
+        <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><div><h3>มิเตอร์ไฟและน้ำ</h3><p>จดเลขมิเตอร์ ดูกราฟค่าใช้จ่าย และรู้ทันเมื่อค่าไฟพุ่งผิดปกติ</p></div></div>
+        <div class="tile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l6-5 6 5v9H3z"/><path d="M15 9l3-2.5 3 2.5v11h-6"/></svg></span><div><h3>หลายบ้าน</h3><p>บ้านหลัก คอนโด บ้านต่างจังหวัด บ้านพ่อแม่ สลับดูได้ หรือดูรวมทุกหลัง</p></div></div>
+        </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="private">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">ความเป็นส่วนตัว</span>
+        <h2>ข้อมูลบ้านคุณอยู่ในเครื่องของคุณ</h2>
+        <p class="lead">ราคาของในบ้าน เลขซีเรียล ทะเบียนรถ และยอดผ่อนเป็นเรื่องส่วนตัว Hometory เก็บทุกอย่างไว้บน iPhone ของคุณ ไม่มีบัญชีให้สมัคร และไม่ส่งข้อมูลบ้านไปเซิร์ฟเวอร์ไหน</p>
+      </div>
+      <div class="plist">
+        <div><span>สมัครสมาชิก</span><b>ไม่ต้อง</b></div>
+        <div><span>โฆษณาและตัวติดตาม</span><b>ไม่มี</b></div>
+        <div><span>ย้ายข้อมูลออก</span><b>ส่งออกเป็นไฟล์ได้ทุกเมื่อ</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">ราคา</span>
+        <h2>เริ่มฟรี ใช้ครบทุกฟีเจอร์ 14 วันแรก</h2>
+        <p class="lead">ช่วงทดลองไม่ต้องผูกบัตร ครบ 14 วันแล้วยังใช้ต่อได้ฟรี โดยเฝ้าของที่สำคัญที่สุด 10 อย่าง ถ้าบ้านคุณมีของมากกว่านั้น อัปเกรดเป็น Plus เพื่อเฝ้าทั้งบ้าน</p>
+      </div>
+
+      <div class="toggle" role="group" aria-label="รอบการชำระเงิน">
+        <button type="button" id="bill-year" aria-pressed="true">รายปี <span class="save">ประหยัด 25%</span></button>
+        <button type="button" id="bill-month" aria-pressed="false">รายเดือน</button>
+      </div>
+
+      <div class="plans">
+        <div class="plan">
+          <div><h3>ฟรี</h3><p class="sub">สำหรับบ้านที่เพิ่งเริ่มจด</p></div>
+          <div><div class="price num">฿0</div><p class="price-note">ตลอดไป</p></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>เฝ้าและเตือนได้ 10 อย่าง</li>
+            <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>โซลาร์ ROI ค่ารถ ผ่อน 0% มิเตอร์</li>
+            <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>ช่างประจำ สติกเกอร์ QR</li>
+            <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>สำรองและนำเข้าข้อมูล</li>
+          </ul>
+          <a class="btn btn-ghost" href="#get">เริ่มใช้ฟรี</a>
+        </div>
+
+        <div class="plan hot">
+          <span class="tag">คุ้มที่สุด</span>
+          <div><h3>Plus</h3><p class="sub">เฝ้าทั้งบ้าน ไม่จำกัดจำนวน</p></div>
+          <div><div class="price num" id="plus-price">฿890<small>/ ปี</small></div><p class="price-note num" id="plus-note">ตกเดือนละ ฿74 ประหยัด ฿298 ต่อปี</p></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>ทุกอย่างในแบบฟรี</li>
+            <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>เฝ้าและเตือนทุกชิ้นในบ้าน ไม่จำกัด</li>
+            <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>รถ ประกัน ภาษี ทุกคันทุกใบได้รับการเตือนครบ</li>
+            <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>ยกเลิกได้ทุกเมื่อใน iPhone</li>
+          </ul>
+          <a class="btn btn-primary" href="#get">ทดลองฟรี 14 วัน</a>
+        </div>
+
+        <div class="plan">
+          <div><h3>Lifetime Plus</h3><p class="sub">จ่ายครั้งเดียว ใช้ได้ตลอด</p></div>
+          <div><div class="price num">฿2,990</div><p class="price-note">ราคาช่วงเปิดตัว</p></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>ได้ทุกอย่างใน Plus ตลอดไป</li>
+            <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>ไม่มีค่าต่ออายุรายปี</li>
+          </ul>
+          <a class="btn btn-ghost" href="#get">ซื้อแบบจ่ายครั้งเดียว</a>
+        </div>
+      </div>
+      <p class="fine">ราคารวม VAT ชำระผ่าน Apple ID การสมัครแบบรายเดือนและรายปีต่ออายุอัตโนมัติจนกว่าจะยกเลิก ระบบตัดเงินภายใน 24 ชั่วโมงก่อนหมดรอบ ยกเลิกได้ที่ การตั้งค่า &gt; Apple ID &gt; การสมัครรับ ถ้าไม่ต่อ Plus ข้อมูลทั้งหมดยังอยู่ครบ และของ 10 อย่างที่สำคัญที่สุดยังได้รับการเตือนต่อ</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">คำถามที่พบบ่อย</span><h2>ก่อนเริ่มใช้</h2></div>
+      <div class="faq">
+        <details><summary>ถ้าไม่ต่อ Plus ข้อมูลจะหายไหม</summary><p>ไม่หาย ของทุกชิ้น เอกสาร และประวัติซ่อมยังอยู่ครบ แอปจะเลือกเฝ้าของ 10 อย่างที่สำคัญที่สุดต่อ โดยให้รถและของที่ยังมีประกันมาก่อน ส่วนที่เหลือหยุดเตือนชั่วคราวจนกว่าจะกลับมาเป็น Plus</p></details>
+        <details><summary>เปลี่ยนเครื่องแล้วย้ายข้อมูลยังไง</summary><p>ไปที่ ตั้งค่า แล้วส่งออกข้อมูลสำรองเป็นไฟล์ เก็บไว้ใน Files, iCloud Drive หรือส่งให้ตัวเอง แล้วนำเข้าบนเครื่องใหม่</p></details>
+        <details><summary>ต้องเปิดแอปทุกวันไหม ถึงจะได้รับการเตือน</summary><p>ไม่ต้อง การเตือนถูกตั้งไว้ในระบบของ iPhone ล่วงหน้า เตือนตามเวลาแม้ไม่ได้เปิดแอปเป็นเดือน แค่อย่าปิดการแจ้งเตือนของ Hometory ในการตั้งค่า ถ้าปิดอยู่ แอปจะบอกคุณบนหน้าหลัก</p></details>
+        <details><summary>ใช้กับ iPhone รุ่นไหนได้บ้าง</summary><p>iPhone ที่ใช้ iOS 18 ขึ้นไป</p></details>
+        </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing" id="get" style="padding-top:0">
+    <div class="wrap">
+      <div class="card">
+        <h2>เริ่มจากของชิ้นแรกที่กลัวลืมที่สุด</h2>
+        <p>แอร์ รถ หรือทีวีที่ผ่อนอยู่ ใส่วันซื้อกับวันหมดประกัน แล้วปล่อยให้ Hometory จำแทน</p>
+        <a class="store" href="#get" aria-label="Hometory บน App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+          <span><small>เร็ว ๆ นี้บน</small><b>App Store</b></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><span class="mark"><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></span>Hometory</span>
+    <span>© 2569 Hometory · ผู้ช่วยดูแลบ้านสำหรับบ้านไทย</span>
+    <nav aria-label="ลิงก์ท้ายหน้า"><a href="#pricing">ราคา</a><a href="#faq">คำถาม</a><a href="en/" hreflang="en" lang="en">English</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var y=document.getElementById('bill-year'), m=document.getElementById('bill-month');
+  var price=document.getElementById('plus-price'), note=document.getElementById('plus-note');
+  function set(yearly){
+    y.setAttribute('aria-pressed',yearly); m.setAttribute('aria-pressed',!yearly);
+    price.innerHTML = yearly ? '฿890<small>/ ปี</small>' : '฿99<small>/ เดือน</small>';
+    note.textContent = yearly ? 'ตกเดือนละ ฿74 ประหยัด ฿298 ต่อปี' : 'ปีละ ฿1,188 ถ้าจ่ายรายเดือน';
+  }
+  y.addEventListener('click',function(){set(true)});
+  m.addEventListener('click',function(){set(false)});
+})();
+</script>
+
+</body>
+</html>
